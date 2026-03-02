@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Functions Live Demo</title>
+
+    <style>
+        body {
+            font-family: Georgia;
+            background-color: #e6e6e6;
+        }
+
+        h1 {
+            margin-left: 20px;
+        }
+
+        button {
+            margin: 5px;
+            padding: 5px 10px;
+        }
+
+        #output {
+            margin: 30px;
+            font-size: 18px;
+        }
+
+        ul {
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>JavaScript Functions Live Demo</h1>
+
+    <button onclick="declaration()">Function Declaration</button>
+    <button onclick="expression()">Function Expression</button>
+    <button onclick="arrow()">Arrow Function</button>
+    <button onclick="parameters()">Parameters Demo</button>
+    <button onclick="callback()">Callback Demo</button>
+
+    <div id="output"></div>
+
+    <script>
+
+        // Function Declaration
+        function declaration() {
+            document.getElementById("output").innerHTML =
+                "<h2>Function Declaration</h2>" +
+                "<ul>" +
+                "<li>function greet() { }</li>" +
+                "</ul>";
+        }
+
+        // Function Expression
+        const expression = function() {
+            document.getElementById("output").innerHTML =
+                "<h2>Function Expression</h2>" +
+                "<ul>" +
+                "<li>const greet = function() { }</li>" +
+                "</ul>";
+        };
+
+        // Arrow Function
+        const arrow = () => {
+            document.getElementById("output").innerHTML =
+                "<h2>Arrow Function</h2>" +
+                "<ul>" +
+                "<li>const greet = () => { }</li>" +
+                "</ul>";
+        };
+
+        // Parameters
+        function parameters() {
+
+            function greet(name) {
+                return "Hello " + name;
+            }
+
+            document.getElementById("output").innerHTML =
+                "<h2>Parameters Demo</h2>" +
+                "<ul>" +
+                "<li>function greet(name) { }</li>" +
+                "<li>Example: " + greet("Lakshmi") + "</li>" +
+                "</ul>";
+        }
+
+        // Callback
+        function callback() {
+
+            function first(func) {
+                func();
+            }
+
+            function second() {
+                document.getElementById("output").innerHTML =
+                    "<h2>Callback Demo</h2>" +
+                    "<ul>" +
+                    "<li>Function passed as argument</li>" +
+                    "</ul>";
+            }
+
+            first(second);
+        }
+
+    </script>
+
+</body>
+</html>
